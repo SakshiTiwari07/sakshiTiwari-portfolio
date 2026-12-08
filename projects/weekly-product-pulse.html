@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Product Pulse · Sakshi Tiwari</title>
+  <meta name="description" content="Case study: an AI workflow that turns thousands of Groww app reviews into a weekly product brief, with a human approval gate." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="../index.html" class="logo">Sakshi<span>.</span></a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <header class="cs-hero">
+      <div class="container">
+        <a href="../index.html#work" class="back">← All work</a>
+        <span class="eyebrow">Case study · AI workflow · Fintech</span>
+        <h1>Weekly Product Pulse</h1>
+        <p class="lead">Product teams at apps like Groww get thousands of reviews a week, and nobody has time to read them. I built a workflow that turns them into a one-page weekly brief, plus a plain-language explainer for the fee users misunderstand most. A human approves every output before it goes anywhere.</p>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>PM + builder (solo)</dd></div>
+          <div><dt>Users</dt><dd>PMs, support &amp; leadership</dd></div>
+          <div><dt>Stack</dt><dd>n8n · Gemini · Next.js</dd></div>
+          <div><dt>Status</dt><dd>Shipped prototype</dd></div>
+        </dl>
+        <div class="cs-links">
+          <a href="https://github.com/SakshiTiwari07/WEEKLY-PRODUCT-PULSE" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="alt" style="padding:48px 0">
+      <div class="container cs-metrics">
+        <div class="stat"><strong>10,823</strong><span>Reviews collected over 12 weeks</span></div>
+        <div class="stat"><strong>2,263</strong><span>Clean reviews after filtering</span></div>
+        <div class="stat"><strong>≤ 250</strong><span>Words in each weekly brief</span></div>
+        <div class="stat"><strong>0</strong><span>Actions without human approval</span></div>
+      </div>
+    </section>
+
+    <article class="cs-body">
+      <div class="container">
+
+        <div class="cs-section reveal">
+          <h2><small>01 · The problem</small>Users are shouting, and the signal is buried</h2>
+          <p>App store reviews are some of the most honest user feedback a company gets, but they arrive as an unstructured flood. In a 12-week window I collected <strong>10,823</strong> Groww reviews. Most were noise ("good app", "nice"), and the rest were too many for a PM to read every week.</p>
+          <p>The result: recurring pain points hide in plain sight, and support keeps answering the same confused questions.</p>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>02 · Discovery</small>What the data actually said</h2>
+          <p>Before writing any prompts, I cleaned the data and ran a keyword baseline. That gave me a "ground truth" to check the AI against later. Five themes stood out:</p>
+          <ul>
+            <li><strong>App performance &amp; order execution</strong>: 318 reviews, avg 2.2★</li>
+            <li><strong>Customer support</strong>: 247 reviews, avg 1.8★</li>
+            <li><strong>Charges &amp; hidden deductions</strong>: 211 reviews, avg 2.5★</li>
+            <li><strong>F&amp;O risk &amp; auto square-off</strong>: 210 reviews</li>
+            <li><strong>Withdrawals &amp; fund delays</strong>: 114 reviews</li>
+          </ul>
+          <p>The sharpest insight was about fees. Reviews mentioning <em>"hidden charges"</em> averaged just <strong>1.73★</strong>, the lowest of any fee keyword. Users weren't angry about the amount. They were angry that DP charges, brokerage and statutory charges <em>weren't visible before they sold</em>.</p>
+          <blockquote>"Customers should be able to see the complete brokerage, transaction charges, taxes, and total deductions before confirming every order."<cite>3★ Play Store review, 67 upvotes</cite></blockquote>
+          <p>So the product needed two outputs: a weekly pulse for the team, and a fee explainer users could actually understand.</p>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>03 · The solution</small>A weekly brief, with a human in the loop</h2>
+          <p>Every Monday the workflow pulls the latest reviews and produces:</p>
+          <ol>
+            <li><strong>A weekly pulse</strong> of 250 words or fewer: the top themes, three real user quotes, one key observation and three action ideas.</li>
+            <li><strong>A fee explainer</strong> of six neutral bullets or fewer, with two official source links and a "last checked" date.</li>
+          </ol>
+          <div class="flow">
+            <span>Fetch reviews</span><b>→</b><span>Find themes (AI)</span><b>→</b><span>Verify quotes</span><b>→</b><span>Write pulse + explainer</span><b>→</b><span class="hl">✋ Human approval</span><b>→</b><span>Google Doc + Gmail draft</span>
+          </div>
+          <p style="margin-top:16px">I also built a web app on top of it. A PM can upload any review CSV, filter by time range and rating, explore a theme map and approve or reject the outputs, all without opening n8n.</p>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>04 · Key decisions</small>Trade-offs I made, and why</h2>
+          <div class="decision"><strong>Human approval before anything is saved or sent</strong><p>AI summaries going straight to leadership is a trust risk. Every output pauses for an explicit Approve or Reject, and emails are only ever created as drafts. It's slower, but it means people can trust what reaches them.</p></div>
+          <div class="decision"><strong>Quotes must match the review word for word</strong><p>LLMs tend to "tidy up" quotes. A validator checks each quote against the source review and swaps in the exact sentence. A made-up quote in a leadership brief would destroy credibility.</p></div>
+          <div class="decision"><strong>Fee facts come from a fixed library, not the model</strong><p>Wrong numbers about charges could mislead users. The AI can only restate facts I checked against Groww's official pricing page, and it can't invent links.</p></div>
+          <div class="decision"><strong>A hard 250-word limit</strong><p>If it's long, nobody reads it. Drafts that run over are automatically rewritten, and the run stops if one is still too long.</p></div>
+          <div class="decision"><strong>Privacy by default</strong><p>Usernames are never stored, and emails or phone numbers inside review text are masked.</p></div>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>05 · Outcome</small>What it delivers</h2>
+          <ul>
+            <li>Weeks of unread feedback become a brief you can read in about 2 minutes.</li>
+            <li>The AI identified "Hidden charges &amp; fee confusion" as a top-3 theme on its own, matching my manual baseline. That's a good sign the pipeline can be trusted.</li>
+            <li>The fee issue turned into a concrete product recommendation: <strong>show the full deduction breakdown before a sell order is confirmed.</strong></li>
+          </ul>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>06 · What's next</small>If I kept going</h2>
+          <ul>
+            <li>Track themes week over week, so the brief shows what's <em>rising</em> and not just what's big.</li>
+            <li>Add iOS App Store and support tickets as sources.</li>
+            <li>Measure success by whether the team acts on the brief: action items picked up and repeat complaints reduced.</li>
+          </ul>
+        </div>
+
+        <div class="next-project">
+          <span class="eyebrow">Next case study</span>
+          <a href="mutual-fund-assistant.html">Mutual Fund Facts Assistant →</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span class="year"></span> Sakshi Tiwari</span>
+      <a href="mailto:sakshi8529@gmail.com">sakshi8529@gmail.com</a>
+    </div>
+  </footer>
+  <script src="../script.js"></script>
+</body>
+</html>

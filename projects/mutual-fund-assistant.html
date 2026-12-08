@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mutual Fund Facts Assistant · Sakshi Tiwari</title>
+  <meta name="description" content="Case study: a citation-backed, facts-only RAG assistant for mutual fund questions that refuses advice and abstains rather than guess." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="../index.html" class="logo">Sakshi<span>.</span></a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <header class="cs-hero">
+      <div class="container">
+        <a href="../index.html#work" class="back">← All work</a>
+        <span class="eyebrow">Case study · AI product · Fintech</span>
+        <h1>Mutual Fund Facts Assistant</h1>
+        <p class="lead">In financial products, a confident wrong answer is worse than no answer. I designed and built a mutual fund assistant that answers factual questions from official sources only, cites every answer, refuses investment advice and says "I don't know" when it should.</p>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>PM + builder (solo)</dd></div>
+          <div><dt>Users</dt><dd>Retail investors, support teams</dd></div>
+          <div><dt>Stack</dt><dd>RAG · ChromaDB · FastAPI · Next.js</dd></div>
+          <div><dt>Status</dt><dd>Live on Vercel</dd></div>
+        </dl>
+        <div class="cs-links">
+          <a href="https://frontend-sakshi-55d2.vercel.app" class="btn btn-primary" target="_blank" rel="noopener">Try the live app ↗</a>
+          <a href="https://github.com/SakshiTiwari07/Grow-mutual-fund-chatbot" class="btn btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="alt" style="padding:48px 0">
+      <div class="container cs-metrics">
+        <div class="stat"><strong>21</strong><span>Approved official sources (AMC, SEBI, AMFI)</span></div>
+        <div class="stat"><strong>57</strong><span>Verified fact cards for key numbers</span></div>
+        <div class="stat"><strong>≤ 3</strong><span>Sentences per answer, always with 1 citation</span></div>
+        <div class="stat"><strong>15/15</strong><span>Evaluation questions passed</span></div>
+      </div>
+    </section>
+
+    <article class="cs-body">
+      <div class="container">
+
+        <div class="cs-section reveal">
+          <h2><small>01 · The problem</small>Simple questions, risky answers</h2>
+          <p>Retail investors on platforms like Groww ask the same factual questions again and again. What's the expense ratio? Is there an exit load? What's the lock-in on ELSS? Support teams answer these by hand. Generic chatbots answer them confidently, sometimes from blogs and sometimes wrongly, and they often drift into "you should buy this fund".</p>
+          <p>In a regulated space like mutual funds, that's not a UX problem. It's a <strong>trust and compliance problem</strong>.</p>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>02 · Users &amp; goals</small>Who it's for</h2>
+          <ul>
+            <li><strong>Retail investors comparing schemes</strong> want a quick fact, with a source they can verify, and without being sold to.</li>
+            <li><strong>Support and content teams</strong> want short, cited answers they can reuse for repetitive questions.</li>
+          </ul>
+          <p>I started with a <strong>PRD</strong> that defined the goals, and just as importantly the <strong>non-goals</strong>: no advice, no return comparisons, no personal data and no unofficial sources.</p>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>03 · The solution</small>Answer narrowly, cite always, refuse gracefully</h2>
+          <p>The assistant covers four Axis Mutual Fund Direct-Growth schemes: Large Cap, Flexi Cap, ELSS Tax Saver and Mid Cap. Every answer follows the same contract:</p>
+          <ul>
+            <li>At most <strong>three sentences</strong>.</li>
+            <li><strong>Exactly one</strong> clickable official source link.</li>
+            <li>A <strong>"Last updated from sources"</strong> date, so users know how fresh the answer is.</li>
+            <li>A fixed disclaimer: <em>Facts-only. No investment advice.</em></li>
+          </ul>
+          <div class="flow">
+            <span>User question</span><b>→</b><span>Classify intent</span><b>→</b><span>Retrieve from official sources</span><b>→</b><span>Generate answer</span><b>→</b><span class="hl">Validate before showing</span>
+          </div>
+          <blockquote>Q: "Which fund is better for me?"<br/>A: "I can't give investment advice, but here's an official SEBI guide on choosing mutual funds."<cite>How the assistant handles an advice question</cite></blockquote>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>04 · Key decisions</small>Trade-offs I made, and why</h2>
+          <div class="decision"><strong>Abstain rather than guess</strong><p>If retrieval confidence is low, the assistant says it doesn't know. Some questions go unanswered, but every answer it does give can be trusted. In fintech, that's the right trade.</p></div>
+          <div class="decision"><strong>Verified "fact cards" for the numbers that matter most</strong><p>Expense ratio, exit load and lock-in are the facts users act on. I curated 57 fact cards, each with a value, unit, as-of date and source, so those answers are exact and auditable. The full documents stay available for everything else.</p></div>
+          <div class="decision"><strong>An allow-list of sources, with no crawling</strong><p>Only 21 approved URLs from the AMC, SEBI and AMFI are ever used. The answer quality ceiling is lower, but no third-party blog can sneak in.</p></div>
+          <div class="decision"><strong>Never mix schemes or plans</strong><p>Answering a Direct-plan question with Regular-plan data is a subtle but costly error. Scheme isolation is enforced at retrieval time.</p></div>
+          <div class="decision"><strong>No chat history by default</strong><p>Privacy first: no logging of users' questions or answers, and no personal data accepted.</p></div>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>05 · Outcome</small>How I measured it</h2>
+          <p>I wrote an evaluation set covering factual accuracy, advice refusals, comparison refusals, personal-data handling and unsupported schemes. The current build passes <strong>15 of 15</strong>, with every answer carrying a valid citation and date.</p>
+          <p>I first built an HDFC Mutual Fund version from a tighter brief (5 source pages). The Axis version applies what I learned there: more sources, verified fact cards and stricter validation.</p>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>06 · What's next</small>If I kept going</h2>
+          <ul>
+            <li>Track the <strong>abstain rate</strong> as a product metric. If it's too high, the knowledge base has gaps worth filling.</li>
+            <li>Add a "Was this helpful?" signal to find questions users keep asking that aren't covered yet.</li>
+            <li>Schedule source refreshes so the "last updated" date never goes stale.</li>
+          </ul>
+        </div>
+
+        <div class="next-project">
+          <span class="eyebrow">Next case study</span>
+          <a href="packswipe.html">PackSwipe →</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span class="year"></span> Sakshi Tiwari</span>
+      <a href="mailto:sakshi8529@gmail.com">sakshi8529@gmail.com</a>
+    </div>
+  </footer>
+  <script src="../script.js"></script>
+</body>
+</html>

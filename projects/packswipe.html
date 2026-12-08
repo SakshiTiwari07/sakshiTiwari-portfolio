@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PackSwipe · Sakshi Tiwari</title>
+  <meta name="description" content="Case study: PackSwipe, a swipe-based, mobile-first trip packing assistant." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="../index.html" class="logo">Sakshi<span>.</span></a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <header class="cs-hero">
+      <div class="container">
+        <a href="../index.html#work" class="back">← All work</a>
+        <span class="eyebrow">Case study · Consumer app · Concept</span>
+        <h1>PackSwipe</h1>
+        <p class="lead">Everyone has packed in a panic the night before a trip and still forgotten something. PackSwipe is a mobile-first packing assistant that builds a list for <em>your</em> trip and turns packing into a few minutes of quick swipes.</p>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>Product Manager</dd></div>
+          <div><dt>Users</dt><dd>Leisure &amp; work travellers</dd></div>
+          <div><dt>Tools</dt><dd>Figma · Stitch · Whimsical</dd></div>
+          <div><dt>Status</dt><dd>Concept + PRD</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <article class="cs-body" style="padding-top:0">
+      <div class="container">
+
+        <div class="v-pack reveal" style="border-radius:24px; padding:40px; display:grid; place-items:center;">
+          <img src="../assets/packswipe.png" alt="PackSwipe home screen: Pack, Later and Skip swipe actions on an example 'Weekend in Lisbon' deck" style="width:260px; border-radius:26px; box-shadow:0 16px 40px rgba(0,0,0,.18);" />
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>01 · The problem</small>Packing is a stressful, last-minute checklist</h2>
+          <p>Generic packing lists don't fit your actual trip. A beach weekend and a work trip to a cold city need completely different things. So people either build a list from scratch every time or rely on memory. Both end the same way: stress the night before, and the charger left at home.</p>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>02 · Users &amp; pain points</small>Who I designed for</h2>
+          <ul>
+            <li><strong>Frequent and leisure travellers</strong> who don't want to rebuild the same list for every trip.</li>
+            <li><strong>Remote workers and minimalists</strong> who care about packing light and intentionally.</li>
+          </ul>
+          <p>The core pain points I mapped:</p>
+          <ul>
+            <li>Lists aren't tailored to the destination, weather, duration or purpose of the trip.</li>
+            <li>Long checklists feel overwhelming, so people abandon them halfway.</li>
+            <li>Some items aren't decided yet ("Do I need a jacket?"), and a checklist has no place for "maybe".</li>
+          </ul>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>03 · The solution</small>One item at a time, one swipe at a time</h2>
+          <p>You tell PackSwipe about your trip, and it creates a personalised deck of items. Then you go through it like a card stack:</p>
+          <div class="flow">
+            <span>Enter trip details</span><b>→</b><span>Auto-curated, weather-aware list</span><b>→</b><span class="hl">Swipe: Pack · Later · Skip</span><b>→</b><span>Review "Later" pile</span><b>→</b><span>Ready to go ✓</span>
+          </div>
+          <p style="margin-top:16px">Turning a long list into single cards makes packing feel quick and even a bit fun, and the <strong>"Later"</strong> option gives undecided items a home instead of blocking progress.</p>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>04 · Key decisions</small>Trade-offs I made, and why</h2>
+          <div class="decision"><strong>Swipes instead of a checklist</strong><p>A checklist shows everything at once, which is exactly what overwhelms people. Showing one card at a time reduces cognitive load, at the cost of making it harder to scan the whole list. A separate list view covers that.</p></div>
+          <div class="decision"><strong>A third option: "Decide later"</strong><p>Binary yes/no forces premature decisions. "Later" mirrors how people actually pack and keeps the flow moving.</p></div>
+          <div class="decision"><strong>Personalisation in the MVP, sharing after it</strong><p>Trip-specific lists are the core value, so they're in the MVP. Shared lists and luggage-weight tracking are useful but secondary, so they're on the roadmap.</p></div>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>05 · What I delivered</small>Product groundwork</h2>
+          <ul>
+            <li>Target user definition and pain-point mapping.</li>
+            <li>Core user journeys, from trip setup to "ready to go".</li>
+            <li>A prioritised feature list (MVP versus later).</li>
+            <li>A PRD and a foundational data model (trips, items, categories, swipe decisions).</li>
+            <li>High-fidelity mobile screens and a design system: calm neutrals, with mint, amber and slate as the Pack, Later and Skip colors.</li>
+          </ul>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>06 · What's next</small>How I'd validate it</h2>
+          <ul>
+            <li>Run a quick usability test: can a first-time user finish a 20-item deck in under 3 minutes?</li>
+            <li>North-star metric: <strong>trips fully packed</strong>, i.e. decks completed with nothing left in "Later".</li>
+            <li>Learn which suggested items get skipped most, and use that to improve list personalisation.</li>
+          </ul>
+        </div>
+
+        <div class="next-project">
+          <span class="eyebrow">Next case study</span>
+          <a href="weekly-product-pulse.html">Weekly Product Pulse →</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span class="year"></span> Sakshi Tiwari</span>
+      <a href="mailto:sakshi8529@gmail.com">sakshi8529@gmail.com</a>
+    </div>
+  </footer>
+  <script src="../script.js"></script>
+</body>
+</html>
