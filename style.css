@@ -146,6 +146,16 @@ section { padding: 88px 0; }
 .v-pulse { background: linear-gradient(135deg, #e9f6ef, #d7efe3); }
 .v-mf { background: linear-gradient(135deg, #ecebff, #dddbfb); }
 .v-pack { background: linear-gradient(135deg, #e3f3f1, #cfeae6); }
+.v-zomato { background: linear-gradient(135deg, #fdecec, #f9dada); }
+.z-rating { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.z-rating small { color: var(--muted); }
+.z-badge { background: #259239; color: #fff; font-weight: 700; font-size: 18px; padding: 4px 10px; border-radius: 6px; }
+.z-latest { background: #fff6e8; border: 1px solid #f3dcb5; padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; color: #444; }
+.z-latest b { color: #b45309; margin-right: 4px; }
+.z-old { padding: 6px 10px; border-bottom: 1px solid #f0eeea; color: #555; }
+.z-err { margin-top: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: #555; }
+.z-err b { color: #c0392b; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
 .mock {
   width: 100%; max-width: 340px; background: #fff; border-radius: 16px;
   box-shadow: 0 12px 32px rgba(0,0,0,.1); padding: 18px; font-size: 13px;
@@ -166,7 +176,7 @@ section { padding: 88px 0; }
 .v-pack img { width: 190px; border-radius: 22px; box-shadow: 0 16px 40px rgba(0,0,0,.18); transform: rotate(-3deg); }
 
 /* Skills */
-.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .skill-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
 .skill-card h3 { font-size: 17px; margin-bottom: 14px; }
 .skill-card .chips { gap: 6px; }

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zomato Lite · Sakshi Tiwari</title>
+  <meta name="description" content="Case study: Zomato Lite, a deliberately minimal full-stack restaurant review product, built to understand where product logic lives." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="../index.html" class="logo">Sakshi<span>.</span></a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <header class="cs-hero">
+      <div class="container">
+        <a href="../index.html#work" class="back">← All work</a>
+        <span class="eyebrow">Case study · Full-stack product · Consumer</span>
+        <h1>Zomato Lite</h1>
+        <p class="lead">Two screens, two APIs and two database tables, live on the internet. I built a deliberately tiny restaurant-review product to understand the question every PM has to answer in a spec: <em>where should this logic live, and why?</em></p>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>PM + builder</dd></div>
+          <div><dt>Users</dt><dd>Diners writing &amp; reading reviews</dd></div>
+          <div><dt>Stack</dt><dd>Next.js · Neon Postgres · Vercel</dd></div>
+          <div><dt>Status</dt><dd>Live on Vercel</dd></div>
+        </dl>
+        <div class="cs-links">
+          <a href="https://github.com/SakshiTiwari07/zomato-lite" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="alt" style="padding:48px 0">
+      <div class="container cs-metrics">
+        <div class="stat"><strong>2</strong><span>Screens: write a review, see the restaurant</span></div>
+        <div class="stat"><strong>2</strong><span>APIs, each with a clear contract</span></div>
+        <div class="stat"><strong>0</strong><span>Stored averages: every rating is computed live</span></div>
+        <div class="stat"><strong>400</strong><span>The error a rating of 500 gets from the backend</span></div>
+      </div>
+    </section>
+
+    <article class="cs-body">
+      <div class="container">
+
+        <div class="cs-section reveal">
+          <h2><small>01 · The problem</small>PMs write specs for systems they can't see</h2>
+          <p>As a PM, you write things like "show the average rating" or "only allow 1 to 5 stars" without seeing what that means underneath. Where is the average calculated? What happens when there are no reviews yet? What stops someone sending a 500-star rating?</p>
+          <p>I wanted to answer those questions with my own hands, so I scoped the smallest real product I could: a single restaurant (Ludhiana Burrito, Sector 32) where people can do exactly two things: <strong>write a review</strong> and <strong>see all the reviews</strong>.</p>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>02 · Scope</small>Small on purpose</h2>
+          <p>Saying no was the first product decision. These are out of scope:</p>
+          <ul>
+            <li>Login and accounts, editing or deleting reviews, and photo uploads</li>
+            <li>Restaurant search or listing pages</li>
+            <li>A ratings breakdown chart</li>
+          </ul>
+          <p>Everything left is the core loop that runs Zomato, Swiggy and Amazon reviews: <strong>input → validate → store → compute → display</strong>.</p>
+          <div class="flow">
+            <span>Diner taps stars</span><b>→</b><span>POST /api/reviews</span><b>→</b><span class="hl">Backend validates</span><b>→</b><span>One row saved</span><b>→</b><span>GET /api/restaurants/1</span><b>→</b><span>Fresh average shown</span>
+          </div>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>03 · Key decisions</small>Four principles I'll carry into every spec</h2>
+          <div class="decision"><strong>Store facts, compute answers</strong><p>There's no <code>average_rating</code> column. A review ("Priya gave 4 stars on 14 Aug") is a fact. An average is an <em>answer</em>, calculated fresh with <code>AVG(rating)</code> every time the page loads. If you store the average, you have to remember to update it on every review, and the day you forget, the app is lying to users.</p></div>
+          <div class="decision"><strong>The kitchen cooks, the dining room serves</strong><p>The frontend does zero maths. It receives 4.3 and prints 4.3. All the logic lives in the backend, so it's consistent everywhere and can be fixed in one place.</p></div>
+          <div class="decision"><strong>Validate twice</strong><p>The star picker only offers 1 to 5, but anyone can call the API directly. Frontend validation is <em>kindness</em> to honest users; backend validation is <em>security</em>. Send a rating of 500 straight to the API and it gets rejected with a 400.</p></div>
+          <div class="decision"><strong>Shape the API like the screen</strong><p>The restaurant API returns the name, the big rating, the latest review and then the rest, in the same order the page shows them. If the frontend has to figure things out, the API is designed wrong.</p></div>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>04 · Edge cases</small>"What happens when there's nothing yet?"</h2>
+          <p>Every product has to answer this. With zero reviews, the API returns no average (not 0, which would look like a terrible rating), a count of 0 and an empty list. The page shows an empty state that invites the first review. The latest review is highlighted separately and never printed twice.</p>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>05 · Outcome</small>What I took away</h2>
+          <ul>
+            <li>A live product, built with an AI coding agent milestone by milestone, with every change committed in plain English.</li>
+            <li>Hands-on understanding of frontend, backend, APIs, databases, Git and deployment, including fixing a build that worked locally but failed on Vercel.</li>
+            <li>Better PM instincts: I now write acceptance criteria that cover validation, empty states and where each calculation lives.</li>
+          </ul>
+        </div>
+
+        <div class="cs-section reveal">
+          <h2><small>06 · What's next</small>If this were a real product</h2>
+          <ul>
+            <li>Make sure ratings come from real customers: only allow reviews after a verified order.</li>
+            <li>Track review completion rate (started versus submitted) to find friction in the form.</li>
+            <li>Add multiple restaurants, and measure whether the "latest review" highlight increases trust and conversion.</li>
+          </ul>
+        </div>
+
+        <div class="next-project">
+          <span class="eyebrow">Next case study</span>
+          <a href="packswipe.html">PackSwipe →</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span class="year"></span> Sakshi Tiwari</span>
+      <a href="mailto:sakshi8529@gmail.com">sakshi8529@gmail.com</a>
+    </div>
+  </footer>
+  <script src="../script.js"></script>
+</body>
+</html>
